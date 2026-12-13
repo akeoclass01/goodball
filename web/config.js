@@ -4,5 +4,10 @@
 // 절대 넣으면 안 되는 것: service_role 키, secret 키(sb_secret_...), DB 비밀번호
 window.GB_CONFIG = {
   url: "https://rzbaaqfizwuwpilrtjhg.supabase.co",
-  key: "sb_publishable_PbYiJQNnnFi2d8cUILQMCA_Wh128soQ"
+  key: "sb_publishable_PbYiJQNnnFi2d8cUILQMCA_Wh128soQ",
+
+  // 시연용 "테스트 계정으로 바로 로그인" 버튼 (가상 데이터 계정 test1~5)
+  // 실제 사용자를 받기 전에는 demoLogin을 false로 바꾸고, Supabase에서 테스트 계정을 지워 주세요.
+  demoLogin: true,
+  demoPassword: "goodball-test-2026"
 };

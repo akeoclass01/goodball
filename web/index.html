@@ -12,6 +12,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.demoBtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);text-align:left}
+.demoBtn:hover{border-color:var(--ball2)}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 body.flow{padding-bottom:24px}
@@ -164,6 +167,12 @@ const PGIC=['매우 나빠짐','나빠짐','조금 나빠짐','변화 없음','�
 /* ---------- Supabase 저장소 ---------- */
 const CFG=window.GB_CONFIG||{};
 const sb=(window.supabase&&CFG.url&&CFG.key)?window.supabase.createClient(CFG.url,CFG.key):null;
+const DEMO=CFG.demoLogin?[
+ {email:'test1@example.com',name:'테스트유저1',desc:'꾸준히 함 · 척추관협착증'},
+ {email:'test2@example.com',name:'테스트유저2',desc:'점점 좋아짐 · 허리디스크'},
+ {email:'test3@example.com',name:'테스트유저3',desc:'가끔만 함 · 목디스크'},
+ {email:'test4@example.com',name:'테스트유저4',desc:'위험 증상 있었음 · 척추관협착증'},
+ {email:'test5@example.com',name:'테스트유저5',desc:'효과 적음 · 척추측만증'}]:[];
 const D={profiles:[],exercises:[],safety_checks:[],routine_sessions:[],walk_logs:[],weekly_checks:[]};
 let ME=null,EMAIL='';
 const norm=row=>{if(row&&row.created_at)row.created_at=isoNow(new Date(row.created_at));return row};
@@ -445,7 +454,8 @@ function vAuth(){if(S.auth==='loading')return `<section class="hero band"><div c
   <button class="btn wide" type="submit" style="margin-top:18px">${su?'가입하기':'로그인'}</button>
   <p id="authMsg" class="small" role="status" style="margin-top:10px"></p>
   <button type="button" class="chip" id="swapMode" style="margin-top:6px">${su?'이미 계정이 있어요 · 로그인':'처음이에요 · 회원가입'}</button></form>
-  <p class="note">테스트 계정: test1@example.com ~ test5@example.com (가상 데이터)</p>
+  ${DEMO.length?`<div class="card lav"><h3>테스트 계정으로 바로 로그인</h3><p class="small sub">가상 데이터가 들어 있는 시연용 계정이에요.</p>
+   <div class="demo">${DEMO.map((d,i)=>`<button type="button" class="demoBtn" data-demo="${i}"><b>${esc(d.name)}</b><span class="small sub">${esc(d.desc)}</span></button>`).join('')}</div></div>`:''}
   <p class="note">이 앱은 의료 진단이나 치료를 대신하지 않아요.</p></div>`}
 
 /* ---------- 렌더 ---------- */
@@ -482,6 +492,7 @@ function go(step){S.flow.step=step;render();scrollTo(0,0)}
 
 async function onClick(ev){const b=ev.target.closest('button');if(!b)return;const f=S.flow;
  if(b.id==='logout'){await sb.auth.signOut();return}
+ if(b.dataset.demo!=null){const d=DEMO[+b.dataset.demo];const m=$('#authMsg');if(m)m.textContent=d.name+'(으)로 로그인하는 중…';const {error}=await sb.auth.signInWithPassword({email:d.email,password:CFG.demoPassword});if(error&&$('#authMsg'))$('#authMsg').textContent=authErr(error);return}
  if(b.id==='swapMode'){S.mode=S.mode==='login'?'signup':'login';render();return}
  if(b.dataset.v&&b.closest('#tabs')){S.view=b.dataset.v;render();scrollTo(0,0);return}
  if(b.dataset.nav){stopTimer();if(f&&f.kind==='routine')S.flow=null;S.view=b.dataset.nav;render();scrollTo(0,0);return}

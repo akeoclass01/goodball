@@ -31,7 +31,10 @@
 
 ## 테스트 계정
 
-`test1@example.com` ~ `test5@example.com`, 비밀번호 `goodball-test-2026` (가상 데이터). 실제 사용자를 받기 전에 Supabase Authentication → Users 에서 지워 주세요.
+`test1@example.com` ~ `test5@example.com`, 비밀번호 `goodball-test-2026` (가상 데이터).
+로그인 화면의 "테스트 계정으로 바로 로그인" 버튼을 누르면 한 번에 로그인돼요.
+
+실제 사용자를 받기 전에는 `web/config.js`의 `demoLogin`을 `false`로 바꾸고, Supabase Authentication → Users 에서 테스트 계정을 지워 주세요.
 
 ## 남은 과제
 
