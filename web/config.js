@@ -6,7 +6,7 @@ window.GB_CONFIG = {
   url: "https://rzbaaqfizwuwpilrtjhg.supabase.co",
   key: "sb_publishable_PbYiJQNnnFi2d8cUILQMCA_Wh128soQ",
 
-  // 시연용 "테스트 계정으로 바로 로그인" 버튼 (가상 데이터 계정 test1~5)
+  // 시연용 "테스트 계정" 버튼 (누르면 아이디·비밀번호가 입력 칸에 채워짐) (가상 데이터 계정 test1~5)
   // 실제 사용자를 받기 전에는 demoLogin을 false로 바꾸고, Supabase에서 테스트 계정을 지워 주세요.
   demoLogin: true,
   demoPassword: "goodball-test-2026"
